@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.cl.dao.YinshitixingDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.cl.entity.YinshitixingEntity" id="yinshitixingMap">
+        <result property="laorenzhanghao" column="laorenzhanghao"/>
+        <result property="xingbie" column="xingbie"/>
+        <result property="nianling" column="nianling"/>
+        <result property="tixingbiaoti" column="tixingbiaoti"/>
+        <result property="shiwumingcheng" column="shiwumingcheng"/>
+        <result property="yinshimubiao" column="yinshimubiao"/>
+        <result property="yinshishijian" column="yinshishijian"/>
+        <result property="shiyongliang" column="shiyongliang"/>
+        <result property="tixingshijian" column="tixingshijian"/>
+    </resultMap>
+
+    <select id="selectListView"
+		resultType="com.cl.entity.view.YinshitixingView" >
+
+		SELECT  yinshitixing.* FROM yinshitixing  yinshitixing 	        
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.cl.entity.view.YinshitixingView" >
+		SELECT * FROM yinshitixing  yinshitixing <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+
+</mapper>

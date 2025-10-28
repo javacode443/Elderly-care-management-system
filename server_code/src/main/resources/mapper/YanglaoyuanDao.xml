@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.cl.dao.YanglaoyuanDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.cl.entity.YanglaoyuanEntity" id="yanglaoyuanMap">
+        <result property="yanglaoyuanmingcheng" column="yanglaoyuanmingcheng"/>
+        <result property="tupian" column="tupian"/>
+        <result property="sheshi" column="sheshi"/>
+        <result property="kerongnarenshu" column="kerongnarenshu"/>
+        <result property="yanglaoyuanxiangqing" column="yanglaoyuanxiangqing"/>
+        <result property="yanglaoyuandizhi" column="yanglaoyuandizhi"/>
+    </resultMap>
+
+    <select id="selectListView"
+		resultType="com.cl.entity.view.YanglaoyuanView" >
+
+		SELECT  yanglaoyuan.* FROM yanglaoyuan  yanglaoyuan 	        
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.cl.entity.view.YanglaoyuanView" >
+		SELECT * FROM yanglaoyuan  yanglaoyuan <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+
+</mapper>
